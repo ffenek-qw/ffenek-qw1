@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Знакомство перед стартом работы</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f3ec;--card:#fffdf9;--ink:#2a2a28;--mut:#6f6b63;--line:#e6dfd2;--acc:#3f7d6b;--acc2:#e6f0eb;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1c1b;--card:#242726;--ink:#f1eee8;--mut:#a5a198;--line:#383b39;--acc:#74b9a2;--acc2:#2a3a35;--on:#10201a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1a1c1b;--card:#242726;--ink:#f1eee8;--mut:#a5a198;--line:#383b39;--acc:#74b9a2;--acc2:#2a3a35;--on:#10201a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;font-size:17px}
+.wrap{max-width:640px;margin:0 auto;padding:22px 18px 48px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mut);margin-bottom:10px}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:22px}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:6px;transition:width .35s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 22px;box-shadow:0 6px 24px rgba(60,50,30,.06);animation:in .3s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.blk{display:inline-block;font-size:13px;font-weight:600;color:var(--acc);background:var(--acc2);padding:4px 12px;border-radius:20px;margin-bottom:12px}
+h1{font-size:27px;line-height:1.2;margin:0 0 10px;font-weight:800}
+h2{font-size:23px;line-height:1.25;margin:0 0 6px;font-weight:800}
+.hint{color:var(--mut);font-size:15px;margin:0 0 18px}
+.f{margin-top:20px}
+.f>label,.f>.l{display:block;font-weight:600;font-size:16px;margin-bottom:9px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:15px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;cursor:pointer;text-align:left;transition:.15s}
+.chip:hover{border-color:var(--acc)}
+.chip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:600}
+input[type=text],textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;resize:vertical}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--acc)}
+.chips+input{margin-top:10px}
+.nav{display:flex;gap:10px;margin-top:26px;align-items:center}
+.btn{font:inherit;font-weight:600;font-size:16px;border:0;border-radius:14px;padding:14px 22px;cursor:pointer}
+.pri{background:var(--acc);color:var(--on);flex:1}
+.sec{background:transparent;color:var(--mut);border:1.5px solid var(--line)}
+.skip{margin-top:12px;text-align:center;font-size:14px;color:var(--mut)}
+.skip button{font:inherit;color:var(--acc);background:none;border:0;cursor:pointer;text-decoration:underline}
+.done textarea{height:260px;font-size:14px;line-height:1.5}
+.ok{color:var(--acc);font-weight:600;margin-top:10px;min-height:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span id="cnt"></span><span>≈ 7 минут</span></div>
+  <div class="bar"><i id="pb" style="width:0"></i></div>
+  <div id="app"></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"><\/script>
+<script>
+var T=function(id,label,ph,rows){return{id:id,label:label,k:'t',ph:ph,rows:rows||1}};
+var C=function(id,label,opts,k,other){return{id:id,label:label,k:k||'s',opts:opts,other:other!==false}};
+var S=[
+{b:'Знакомство',t:'Давайте познакомимся',h:'Отвечайте как удобно, своими словами. Правильных и неправильных ответов нет.',f:[
+ T('name','Как к вам обращаться?','Например: Анна'),
+ T('co','Название компании или проекта','')]},
+{b:'Цели',t:'Чего вы хотите достичь?',h:'Выберите самое главное на ближайшие 3–6 месяцев.',f:[
+ C('goal','Главная цель',['Больше клиентов и заявок','Чтобы о нас узнали','Больше продаж','Укрепить доверие и репутацию','Запустить новый продукт или услугу']),
+ C('succ','Как мы поймём, что всё получилось?',['Больше подписчиков','Больше сообщений и звонков','Рост продаж','Больше отзывов','Больше посетителей в точке','Не знаю, подскажите'],'m')]},
+{b:'Цели',t:'Ваш опыт с соцсетями',h:'Это поможет не повторять прошлые ошибки.',f:[
+ C('exp','Что уже было?',['Ничего не делали','Вели сами, но без результата','Работали с другим специалистом','Вели сами, получалось хорошо']),
+ T('exp2','Что получалось, а что нет? (по желанию)','',3)]},
+{b:'О бизнесе',t:'Расскажите о вашем деле',h:'Пара простых предложений — этого достаточно.',f:[
+ T('prod','Чем вы занимаетесь? Что продаёте?','',3),
+ T('usp','Чем вы лучше других? За что вас выбирают?','',3)]},
+{b:'О бизнес��',t:'Кто ваши клиенты?',h:'Опишите обычного покупателя.',f:[
+ C('age','Возраст',['До 25','25–34','35–44','45–54','55+'],'m',false),
+ C('sex','Пол',['В основном женщины','В основном мужчины','Примерно поровну'],'s',false),
+ T('city','Откуда они? (город, район)',''),
+ T('fear','Что их волнует или останавливает перед покупкой?','Например: цена, сроки, качество',3)]},
+{b:'О бизнесе',t:'Ваши конкуренты',h:'Назовите 2–3 компании, которые делают похожее. И если есть те, на кого вы равняетесь — тоже напишите.',f:[
+ T('comp','Названия или ссылки на соцсети','',3)]},
+{b:'Текущее состояние',t:'Где вы уже есть в интернете?',h:'Пароли здесь не нужны. Про доступы договоримся отдельно и безопасно.',f:[
+ C('nets','Ваши соцсети',['Instagram','ВКонтакте','Telegram','TikTok','YouTube','Facebook','Пока нет ни одной'],'m'),
+ T('links','Ссылки на ваши страницы (если есть)','',2),
+ C('acc','Доступ к страницам',['Смогу дать доступ сам(а)','Нужна помощь','Страниц ещё нет, создадим'],'s',false)]},
+{b:'Текущее состояние',t:'Фото, видео и фирменный стиль',h:'Не переживайте, если ничего нет. Это решаемо.',f:[
+ C('media','Фото и видео вашей работы',['Много, хорошего качества','Есть немного','Почти нет, нужна съёмка'],'s',false),
+ C('brand','Логотип и фирменные цвета',['Есть всё (логотип, цвета, шрифты)','Есть только логотип','Ничего нет'],'s',false)]},
+{b:'Стиль общения',t:'Как мы будем говорить с вашими клиентами?',h:'Можно выбрать несколько вариантов.',f:[
+ C('tone','Стиль',['Дружелюбно и просто','Экспертно','Строго и официально','С юмором','Премиально'],'m'),
+ C('face','Кто будет лицом бренда?',['Я сам(а)','Сотрудники','Без людей, только бренд','Давайте обсудим'],'s',false)]},
+{b:'Стиль общения',t:'О чём писать нельзя?',h:'Темы, слова или ситуации, которых лучше избегать.',f:[
+ C('taboo0','',['Ограничений нет'],'m',false),
+ T('taboo','Что не хотите видеть в постах','',2)]},
+{b:'Бюджет и процессы',t:'Деньги и заявки',h:'Реклама — это отдельный бюджет, помимо моей работы.',f:[
+ C('bud','Бюджет на рекламу в месяц',['Пока без рекламы','Небольшой, для пробы','Средний','Готов(а) вкладываться серьёзно','Не знаю, подскажите'],'s',false),
+ T('budn','Сумма, если уже знаете (по желанию)',''),
+ C('lead','Кто отвечает на сообщения и заявки?',['Я сам(а), быстро','Есть менеджер','Отвечаем в течение дня','Пока некому'],'s')]},
+{b:'Бюджет и процессы',t:'Как нам удобно работать вместе',h:'Чтобы всё шло гладко и без лишних нервов.',f:[
+ C('appr','Кто и как быстро согласует посты?',['Я, в тот же день','Я, за 1–2 дня','Несколько человек, дольше'],'s',false),
+ C('info','Как часто сможете присылать новости и фото?',['Каждую неделю','Раз в месяц','Редко, нужны напоминания'],'s',false),
+ C('rep','Как удобнее получать отчёты?',['Сообщением в чате','Созвоном','Презентацией'],'s',false)]},
+{b:'Сроки',t:'И последнее: когда стартуем?',h:'',f:[
+ C('when','Когда хотите запуститься?',['Как можно скорее','В течение месяца','Через 1–2 месяца','Без спешки'],'s',false),
+ T('exp3','Что хотелось бы увидеть через месяц работы?','',3),
+ T('free','Что ещё важно знать? (по желанию)','',3)]}
+];
+var A={},i=0,app=document.getElementById('app'),pb=document.getElementById('pb'),cnt=document.getElementById('cnt');
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function render(){
+ pb.style.width=Math.round(i/S.length*100)+'%';
+ app.innerHTML='';
+ if(i>=S.length)return done();
+ cnt.textContent='Шаг '+(i+1)+' из '+S.length;
+ var s=S[i],c=el('div','card');
+ c.appendChild(el('div','blk',s.b));
+ c.appendChild(el(i?'h2':'h1','',s.t));
+ if(s.h)c.appendChild(el('p','hint',s.h));
+ s.f.forEach(function(f){
+  var w=el('div','f');
+  if(f.label)w.appendChild(el(f.k==='t'?'label':'div',f.k==='t'?'':'l',f.label));
+  if(f.k==='t'){
+   var x=el(f.rows>1?'textarea':'input');if(f.rows>1)x.rows=f.rows;else x.type='text';
+   x.placeholder=f.ph||'';x.value=A[f.id]||'';x.oninput=function(){A[f.id]=x.value};w.appendChild(x);
+  }else{
+   var g=el('div','chips');A[f.id]=A[f.id]||[];
+   f.opts.forEach(function(o){
+    var b=el('button','chip',o);b.type='button';
+    b.setAttribute('aria-pressed',A[f.id].indexOf(o)>-1);
+    b.onclick=function(){
+     var a=A[f.id],p=a.indexOf(o);
+     if(p>-1)a.splice(p,1);else{if(f.k==='s')a.length=0;a.push(o)}
+     [].forEach.call(g.children,function(n){n.setAttribute('aria-pressed',a.indexOf(n.textContent)>-1)});
+    };g.appendChild(b)});
+   w.appendChild(g);
+   if(f.other){var y=el('input');y.type='text';y.placeholder='Свой вариант или комментарий';y.value=A[f.id+'_o']||'';y.oninput=function(){A[f.id+'_o']=y.value};w.appendChild(y)}
+  }
+  c.appendChild(w)});
+ var n=el('div','nav');
+ if(i){var bk=el('button','btn sec','Назад');bk.onclick=function(){go(i-1)};n.appendChild(bk)}
+ var nx=el('button','btn pri',i===S.length-1?'Готово':'Дальше');nx.onclick=function(){go(i+1)};n.appendChild(nx);
+ c.appendChild(n);
+ c.appendChild(el('div','skip','Не знаете, что ответить? Просто нажмите «Дальше», обсудим при встрече.'));
+ app.appendChild(c);
+}
+function go(n){i=n;render();window.scrollTo({top:0,behavior:'smooth'})}
+function val(f){
+ if(f.k==='t')return (A[f.id]||'').trim();
+ var a=(A[f.id]||[]).slice(),o=(A[f.id+'_o']||'').trim();if(o)a.push(o);return a.join(', ')}
+function summary(){
+ var L=['БРИФ: '+(val(S[0].f[1])||'без названия')];
+ if(val(S[0].f[0]))L.push('Заполнил(а): '+val(S[0].f[0]));
+ S.forEach(function(s,k){
+  var r=[];
+  s.f.forEach(function(f){
+   if(f.id==='name'||f.id==='co')return;
+   var v=val(f);if(!v)return;
+   r.push(f.label?'• '+f.label+': '+v:'• '+v)});
+  if(r.length)L.push('',s.t.toUpperCase(),r.join('\n'))});
+ return L.join('\n')}
+function done(){
+ cnt.textContent='Всё заполнено';
+ var c=el('div','card done'),txt=summary();
+ c.appendChild(el('div','blk','Спасибо!'));
+ c.appendChild(el('h2','','Спасибо, это очень помогло'));
+ c.appendChild(el('p','hint','Осталось одно: нажмите кнопку ниже и отправьте скопированный текст вашему SMM-специалисту в мессенджер или на почту.'));
+ var ta=el('textarea');ta.readOnly=true;ta.value=txt;c.appendChild(ta);
+ var n=el('div','nav'),cp=el('button','btn pri','Скопировать ответы'),bk=el('button','btn sec','Изменить');
+ var ok=el('div','ok');
+ cp.onclick=function(){
+  var fin=function(m){ok.textContent=m};
+  var fb=function(){ta.select();try{fin(document.execCommand('copy')?'Скопировано! Теперь вставьте в сообщение.':'Выделите текст выше и скопируйте вручную.')}catch(e){fin('Выделите текст выше и скопируйте вручную.')}};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(ta.value).then(function(){fin('Скопировано! Теперь вставьте в сообщение.')},fb);else fb()};
+ bk.onclick=function(){go(S.length-1)};
+ n.appendChild(bk);n.appendChild(cp);c.appendChild(n);c.appendChild(ok);
+ var dn=el('div','nav'),dw=el('button','btn sec','Скачать файлом Word (.docx)');dw.style.flex='1';dw.hidden=true;dn.appendChild(dw);c.appendChild(dn);
+ if(window.claude&&window.JSZip)claude.use('downloads').then(function(d){if(!d)return;dw.hidden=false;
+  dw.onclick=function(){mkDocx(txt).then(function(bl){return d.save({filename:'brief-'+(val(S[0].f[1])||'client').replace(/[^\wа-яА-ЯёЁ-]+/g,'_')+'.docx',data:bl})}).then(function(){ok.textContent='Файл готов. Отправьте его специалисту.'},function(e){if(!e||e.code!=='declined')ok.textContent='Не получилось сохранить файл. Скопируйте ответы кнопкой выше.'})}}).catch(function(){});
+ app.appendChild(c)}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function mkDocx(txt){
+ var z=new JSZip(),ns='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"';
+ var P=txt.split('\n').map(function(l,k){var b=k===0||(l&&l===l.toUpperCase()&&l.indexOf('•')<0);
+  return '<w:p><w:r>'+(b?'<w:rPr><w:b/></w:rPr>':'')+'<w:t xml:space="preserve">'+esc(l)+'</w:t></w:r></w:p>'}).join('');
+ z.file('[Content_Types].xml','<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
+ z.file('_rels/.rels','<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+ z.file('word/document.xml','<?xml version="1.0" encoding="UTF-8"?><w:document '+ns+'><w:body>'+P+'</w:body></w:document>');
+ return z.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})}
+render();
+</script>
+</body>
+</html>
